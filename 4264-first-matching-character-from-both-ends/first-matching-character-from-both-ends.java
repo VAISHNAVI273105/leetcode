@@ -6,7 +6,6 @@ class Solution {
             if(s.charAt(left)==s.charAt(right)){
                 return left;
             }
-            // if(left==right) return left;
             left++;
             right--;
         }
