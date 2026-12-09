@@ -1,46 +1,34 @@
 class Solution {
     public int kthSmallest(int[][] matrix, int k) {
-        // int r=matrix.length;
-        // int c=matrix[0].length;
-        // int[] arr=new int[r*c];
-        // int v=0;
-        // for(int i=0;i<r;i++){
-        //     for(int j=0;j<c;j++){
-        //         arr[v]=matrix[i][j];
-        //         v++;
-        //     }
-        // }
-        // PriorityQueue<Integer> pq=new PriorityQueue<>(Collections.reverseOrder());
-        // for(int num:arr){
-        //     pq.offer(num);
-        //     if(pq.size()>k){
-        //         pq.poll();
-        //     }
-        // }
-        // return pq.peek();
-        int n=matrix.length;
-        int low=matrix[0][0];
-        int high=matrix[n-1][n-1];
-       
-        while(low<high){
-            int mid=low+(high-low)/2;
-            int count=0;
-            for(int i=0;i<n;i++){
-                for(int j=0;j<n;j++){
-                    if(matrix[i][j]<=mid){
-                        count++;
-                    }
-                }
-            }
-            if(count<k){
-                low=mid+1;
-            }
-            else {
-                high=mid;
-                }
-
-            
+       int n=matrix.length;
+       int low=matrix[0][0];
+       int high=matrix[n-1][n-1];
+       int ans=0;
+       while(low<=high){
+        int mid=low+(high-low)/2;
+        if(check(matrix,mid,k)){
+            ans=mid;
+            high=mid-1;
         }
-        return low;
+        else{
+            low=mid+1;
+        }
+       }
+       return low;
+        }
+        public boolean check(int[][] matrix,int mid,int ele){
+            int row=matrix.length-1, col=0;
+            int count=0;
+            while(row>=0 &&col<matrix.length){
+                 
+                if(matrix[row][col]<=mid){
+                    count=count+(row+1);
+                    col++;
+                }
+                else {
+                    row--;
+                }
+            }
+            return count>=ele;
         }
 }
