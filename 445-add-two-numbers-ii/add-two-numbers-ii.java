@@ -9,14 +9,11 @@
  * }
  */
 public class Solution {
-    public ListNode reverseList(ListNode head) {
+    public ListNode reverse(ListNode head) {
         ListNode prev = null, temp;
         while (head != null) {
-            // Keep the next node
             temp = head.next;
-            // Reverse the link
             head.next = prev;
-            // Update the previous node and the current node.
             prev = head;
             head = temp;    
         }    
@@ -24,8 +21,8 @@ public class Solution {
     }
 
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode r1 = reverseList(l1);
-        ListNode r2 = reverseList(l2);
+        ListNode r1 = reverse(l1);
+        ListNode r2 = reverse(l2);
         
         int totalSum = 0, carry = 0;
         ListNode ans = new ListNode();
